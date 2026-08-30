@@ -34,7 +34,7 @@ runs:
         if [ "${{ inputs.projects }}" == "" ]; then
             dotnet build --configuration ${{ inputs.configuration }} --verbosity ${{ inputs.verbosity-level }} --no-restore $frameworkArg ${{ inputs.build-switches }}
         else
-            shopt -s globstar extglob
+            shopt -s globstar extglob 2>/dev/null || true
             for file in ${{ inputs.projects }}; do
               dotnet build $file --configuration ${{ inputs.configuration }} --verbosity ${{ inputs.verbosity-level }} --no-restore $frameworkArg ${{ inputs.build-switches }}
               echo "Built '$file'"
